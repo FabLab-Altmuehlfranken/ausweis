@@ -13,8 +13,6 @@ return RectorConfig::configure()
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
         privatization: true,
-        instanceOf: true,
-        earlyReturn: true,
         rectorPreset: true,
         doctrineCodeQuality: true,
         symfonyCodeQuality: true,

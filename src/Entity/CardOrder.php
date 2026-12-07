@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\CardOrderRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use LogicException;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -19,7 +20,7 @@ class CardOrder
     #[ORM\Column]
     public private(set) int $id;
 
-    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(options: ['default' => new CurrentTimestamp()])]
     public private(set) readonly DateTimeImmutable $createdAt;
 
     #[ORM\Column]

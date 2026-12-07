@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\AreaBanRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AreaBanRepository::class)]
@@ -17,7 +18,7 @@ class AreaBan
     #[ORM\Column]
     public private(set) int $id;
 
-    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(options: ['default' => new CurrentTimestamp()])]
     public private(set) DateTimeImmutable $createdAt;
 
     #[ORM\ManyToOne]

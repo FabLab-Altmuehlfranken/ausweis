@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\PrivilegeAssignmentRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PrivilegeAssignmentRepository::class)]
@@ -17,7 +18,7 @@ class PrivilegeAssignment
     #[ORM\Column]
     public private(set) int $id;
 
-    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(options: ['default' => new CurrentTimestamp()])]
     public private(set) DateTimeImmutable $timestamp;
 
     #[ORM\ManyToOne(inversedBy: 'privilegeAssignments')]
