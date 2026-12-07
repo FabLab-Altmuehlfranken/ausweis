@@ -62,6 +62,6 @@ final class DeliverCardOrderController extends AbstractController
             },
         );
 
-        $this->addFlash('success', 'Ausweis wurde erfolgreich zugewiesen und kann jetzt an <b>'.$order->user->displayName.'</b> ausgehändigt werden.');
+        $this->addFlash('success', 'Ausweis wurde erfolgreich zugewiesen und kann jetzt an "'.$order->user->displayName.'" ausgehändigt werden.');
     }
 }

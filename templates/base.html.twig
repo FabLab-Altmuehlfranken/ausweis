@@ -57,7 +57,7 @@
         {% for label, messages in app.flashes(['error', 'warning', 'info', 'success']) %}
             {% for message in messages %}
                 <p class="flash-{{ label }}">
-                    {{ message|raw }}
+                    {{ message }}
                 </p>
             {% endfor %}
         {% endfor %}
