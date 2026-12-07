@@ -34,6 +34,12 @@ final class AssignCardIdToOrderController extends AbstractController
         CardOrder $order,
         Request $request,
     ): Response {
+        if (!$order->isPrintOrdered) {
+            $this->addFlash('error', 'Für diesen Antrag wurde noch kein Druck beauftragt.');
+
+            return $this->redirectToRoute('list_card_orders');
+        }
+
         $form = $this->createForm(AssignCardIdToOrderType::class, $order);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
