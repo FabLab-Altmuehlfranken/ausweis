@@ -121,6 +121,10 @@ class User implements UserInterface
 
     public function setCardId(?string $cardId): static
     {
+        if (is_string($cardId)) {
+            $cardId = strtoupper($cardId);
+        }
+
         $this->cardId = $cardId;
 
         return $this;
