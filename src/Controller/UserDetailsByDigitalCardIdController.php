@@ -11,8 +11,9 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 
-#[Route('/user_details/{uuid}', name: 'user_details_by_digital_card_id')]
+#[Route('/user_details/{uuid}', name: 'user_details_by_digital_card_id', requirements: ['uuid' => Requirement::UUID_V4])]
 final class UserDetailsByDigitalCardIdController extends AbstractController
 {
     public function __construct(
