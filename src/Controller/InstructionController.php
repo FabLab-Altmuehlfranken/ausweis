@@ -96,7 +96,7 @@ final class InstructionController extends AbstractController
         return $this->redirectToRoute('app_instruction_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/{id}/assign_prigileves', name: 'app_instruction_assign_privileges', methods: ['GET', 'POST'])]
+    #[Route('/{id}/assign_privileges', name: 'app_instruction_assign_privileges', methods: ['GET', 'POST'])]
     public function assignPrivileges(Request $request, Instruction $instruction, EntityManagerInterface $entityManager): Response
     {
         $instructor = $this->getUser();
@@ -131,7 +131,7 @@ final class InstructionController extends AbstractController
             return $this->redirectToRoute('app_instruction_show', ['id' => $instruction->id], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('instruction/assign_prigileges.html.twig', [
+        return $this->render('instruction/assign_privileges.html.twig', [
             'instruction' => $instruction,
             'form' => $form,
         ]);
