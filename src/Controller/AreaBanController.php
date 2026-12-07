@@ -71,7 +71,7 @@ final class AreaBanController extends AbstractController
             return $this->redirectToRoute('user_details_by_digital_card_id', ['uuid' => $user->digitalCardId], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('privilege_assignment/grant.html.twig', [
+        return $this->render('area_ban/create.html.twig', [
             'user' => $user,
             'form' => $form,
         ]);
@@ -97,7 +97,7 @@ final class AreaBanController extends AbstractController
             return $this->redirectToRoute('user_details_by_digital_card_id', ['uuid' => $user->digitalCardId], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('privilege_assignment/revoke.html.twig', [
+        return $this->render('area_ban/revoke.html.twig', [
             'user' => $user,
             'form' => $form,
         ]);
