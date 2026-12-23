@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:php8.5
+FROM dunglas/frankenphp:php8.6
 
 ENV SERVER_NAME=':80'
 ENV FRANKENPHP_CONFIG='worker /app/public/index.php'
@@ -11,7 +11,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip acl \
     && rm -rf /var/lib/apt/lists/*
 
-RUN install-php-extensions apcu gd intl zip pdo_pgsql @composer
+COPY --from=ghcr.io/mlocati/install-php-extensions /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=composer /usr/bin/composer /usr/bin/composer
+RUN install-php-extensions apcu gd intl zip pdo_pgsql
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY <<-EOF /usr/local/etc/php/conf.d/local.ini
