@@ -14,9 +14,11 @@ use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Persistence\ObjectManager;
+use Override;
 
 class AppFixtures extends Fixture
 {
+    #[Override]
     public function load(ObjectManager $manager): void
     {
         $areas = $this->addAreas($manager);
