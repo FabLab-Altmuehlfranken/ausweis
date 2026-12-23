@@ -7,9 +7,7 @@ security:
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
         app_user_provider:
-            entity:
-                class: App\Entity\User
-                property: username
+            id: App\Security\UserProvider
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
@@ -19,18 +17,18 @@ security:
             lazy: true
             user_checker_on_refresh: true
             pattern: ^/
-            oauth:
-                resource_owners:
-                    keycloak: "/login/check"
-                login_path: /login
-                use_forward: false
-                failure_path: /login
-
-                oauth_user_provider:
-                    service: App\Security\UserProvider
+            oidc_login:
+                provider_uri: https://accounts.fablab-altmuehlfranken.de/realms/fablab
+                client_id: ausweis
+                client_authentication:
+                    client_secret_basic: '%env(KEYCLOAK_CLIENT_SECRET)%'
+                scope: ['openid', 'email']
+                user_identifier_claim: preferred_username
+                authorization_params:
+                    kc_idp_hint: 'FabLab Account'
             logout:
                 path: /logout
-                target: /
+                target: /login
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -43,7 +41,7 @@ security:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/login, roles: PUBLIC_ACCESS }
-        - { path: ^/connect, roles: PUBLIC_ACCESS }
+        - { path: ^/oidc/, roles: PUBLIC_ACCESS }
         - { path: ^/user_details/, roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }
 

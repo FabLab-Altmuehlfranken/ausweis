@@ -15,7 +15,6 @@
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.8.0",
         "endroid/qr-code-bundle": "^7.1.0",
-        "hwi/oauth-bundle": "^2.6",
         "phpdocumentor/reflection-docblock": "^6.0.3",
         "phpstan/phpdoc-parser": "^2.6.1",
         "symfony/asset": "8.2.*",
@@ -49,6 +48,7 @@
         "symfony/yaml": "8.2.*",
         "twig/extra-bundle": "^3.32",
         "twig/twig": "^3.32.1",
+        "web-token/jwt-library": "^4.3",
         "webmozart/assert": "^2.6.0"
     },
     "config": {

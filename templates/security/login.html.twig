@@ -5,18 +5,16 @@
         <img src="{{ asset('images/logo.png') }}">
         <h1>FabLab Altmühlfranken - Ausweis</h1>
 
-        {% if error is defined and error %}
+        {% if error %}
             <p class="flash-error">
-                {{ error }}
+                {{ error.messageKey|trans(error.messageData, 'security') }}
             </p>
         {% endif %}
 
         <div class="center">
-            {% for owner in hwi_oauth_resource_owners() %}
-                <a href="{{ hwi_oauth_login_url(owner) }}">
-                    <h3>Anmelden</h3>
-                </a>
-            {% endfor %}
+            <a href="{{ path('_oidc_login_start_main') }}">
+                <h3>Anmelden</h3>
+            </a>
         </div>
     </div>
 {% endblock body %}

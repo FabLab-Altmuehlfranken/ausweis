@@ -7,14 +7,18 @@ namespace App\Security;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use HWI\Bundle\OAuthBundle\OAuth\Response\PathUserResponse;
-use HWI\Bundle\OAuthBundle\OAuth\Response\UserResponseInterface;
-use HWI\Bundle\OAuthBundle\Security\Core\User\OAuthAwareUserProviderInterface;
+use Override;
 use RuntimeException;
+use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
+use Symfony\Component\Security\Core\Exception\UserNotFoundException;
+use Symfony\Component\Security\Core\User\AttributesBasedUserProviderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Webmozart\Assert\Assert;
 
-final readonly class UserProvider implements OAuthAwareUserProviderInterface
+/**
+ * @implements AttributesBasedUserProviderInterface<User>
+ */
+final readonly class UserProvider implements AttributesBasedUserProviderInterface
 {
     public function __construct(
         private UserRepository $userRepository,
@@ -22,23 +26,26 @@ final readonly class UserProvider implements OAuthAwareUserProviderInterface
     ) {
     }
 
-    public function loadUserByOAuthUserResponse(UserResponseInterface $response): UserInterface
+    /**
+     * @param array<mixed> $attributes
+     */
+    #[Override]
+    public function loadUserByIdentifier(string $identifier, array $attributes = []): User
     {
-        return $this->getUser($response);
-    }
+        $displayName = $attributes['name'] ?? null;
+        if (!is_string($displayName) || '' === $displayName) {
+            throw new RuntimeException('got no display name from keycloak response');
+        }
 
-    private function getUser(UserResponseInterface $response): User
-    {
-        $username = $response->getUserIdentifier();
-        $displayName = $response->getRealName()
-            ?? throw new RuntimeException('got no real name from keycloak response');
-        $mail = $response->getEmail()
-            ?? throw new RuntimeException('got no mail from keycloak response');
+        $mail = $attributes['email'] ?? null;
+        if (!is_string($mail) || '' === $mail) {
+            throw new RuntimeException('got no mail from keycloak response');
+        }
 
-        $user = $this->getUserFromRepository($username)
-            ?? new User($username, $displayName, $mail);
+        $user = $this->userRepository->findOneBy(['username' => $identifier])
+            ?? new User($identifier, $displayName, $mail);
 
-        $user->setRoles($this->getRoles($response))
+        $user->setRoles($this->getRoles($attributes))
             ->setDisplayName($displayName)
             ->setMail($mail);
 
@@ -48,29 +55,36 @@ final readonly class UserProvider implements OAuthAwareUserProviderInterface
         return $user;
     }
 
-    private function getUserFromRepository(string $username): ?User
+    #[Override]
+    public function refreshUser(UserInterface $user): User
     {
-        return $this->userRepository->findOneBy(
-            ['username' => $username],
-        );
+        if (!$user instanceof User) {
+            throw new UnsupportedUserException('Invalid user class "'.$user::class.'".');
+        }
+
+        return $this->userRepository->find($user->id)
+            ?? throw new UserNotFoundException('User with ID "'.$user->id.'" not found.');
+    }
+
+    #[Override]
+    public function supportsClass(string $class): bool
+    {
+        return User::class === $class || is_subclass_of($class, User::class);
     }
 
     /**
-     * @return non-empty-string[]
+     * @param array<mixed> $attributes
+     *
+     * @return list<non-empty-string>
      */
-    private function getRoles(UserResponseInterface $response): array
+    private function getRoles(array $attributes): array
     {
-        if (!$response instanceof PathUserResponse) {
-            throw new RuntimeException('unexpected user response type');
-        }
-
-        $data = $response->getData();
         /* @phpstan-ignore-next-line */
-        $roles = $data['resource_access']['ausweis']['roles'] ?? [];
+        $roles = $attributes['resource_access']['ausweis']['roles'] ?? [];
 
         Assert::isArray($roles);
         Assert::allStringNotEmpty($roles);
 
-        return $roles;
+        return array_values($roles);
     }
 }

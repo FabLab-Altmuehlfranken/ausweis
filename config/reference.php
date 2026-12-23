@@ -1251,32 +1251,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cache_pool?: string|Param, // The cache pool to use for storing the limiter state // Resolved at compile time // Default: "cache.rate_limiter"
  *             storage_service?: string|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Resolved at compile time // Default: null
  *         },
- *         oauth?: array{
- *             provider?: scalar|Param|null, // Resolved at compile time
- *             remember_me?: bool|Param, // Deprecated: Setting the "security.firewalls..oauth.remember_me.remember_me" configuration option has no effect and is deprecated. It will be removed in Symfony 9.0. // Default: true
- *             success_handler?: scalar|Param|null, // Resolved at compile time
- *             failure_handler?: scalar|Param|null, // Resolved at compile time
- *             check_path?: scalar|Param|null, // Resolved at compile time // Default: "/login_check"
- *             use_forward?: bool|Param, // Resolved at compile time // Default: false
- *             login_path?: scalar|Param|null,
- *             always_use_default_target_path?: bool|Param, // Default: false
- *             default_target_path?: scalar|Param|null, // Default: "/"
- *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
- *             use_referer?: bool|Param, // Default: false
- *             failure_path?: scalar|Param|null, // Default: null
- *             failure_forward?: bool|Param, // Default: false
- *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
- *             oauth_user_provider?: array{
- *                 orm?: array{
- *                     class?: scalar|Param|null,
- *                     manager_name?: scalar|Param|null, // Default: null
- *                     properties?: array<scalar|Param|null>,
- *                 },
- *                 service?: scalar|Param|null,
- *                 oauth?: scalar|Param|null,
- *             },
- *             resource_owners?: array<scalar|Param|null>,
- *         },
  *         x509?: array{
  *             provider?: scalar|Param|null, // Resolved at compile time
  *             user?: scalar|Param|null, // Default: "SSL_CLIENT_S_DN_Email"
@@ -1764,41 +1738,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     generate_final_classes?: bool|Param, // Default: true
  *     generate_final_entities?: bool|Param, // Default: false
  * }
- * @psalm-type HwiOauthConfig = array{
- *     firewall_names?: list<scalar|Param|null>,
- *     target_path_parameter?: scalar|Param|null, // Default: null
- *     target_path_domains_whitelist?: list<scalar|Param|null>,
- *     use_referer?: bool|Param, // Default: false
- *     failed_use_referer?: bool|Param, // Default: false
- *     failed_auth_path?: scalar|Param|null, // Default: "hwi_oauth_connect"
- *     grant_rule?: scalar|Param|null, // Default: "IS_AUTHENTICATED_REMEMBERED"
- *     connect?: array{
- *         confirmation?: bool|Param, // Default: true
- *         account_connector?: scalar|Param|null,
- *         registration_form_handler?: scalar|Param|null,
- *         registration_form?: scalar|Param|null,
- *     },
- *     resource_owners?: array<array{ // Default: []
- *         base_url?: scalar|Param|null,
- *         access_token_url?: scalar|Param|null,
- *         authorization_url?: scalar|Param|null,
- *         request_token_url?: scalar|Param|null,
- *         revoke_token_url?: scalar|Param|null,
- *         infos_url?: scalar|Param|null,
- *         client_id?: scalar|Param|null,
- *         client_secret?: scalar|Param|null,
- *         realm?: scalar|Param|null,
- *         scope?: scalar|Param|null,
- *         user_response_class?: scalar|Param|null,
- *         service?: scalar|Param|null,
- *         class?: scalar|Param|null,
- *         type?: scalar|Param|null,
- *         use_authorization_to_get_token?: scalar|Param|null,
- *         paths?: array<mixed>,
- *         options?: array<scalar|Param|null>,
- *         ...<string, mixed>
- *     }>,
- * }
  * @psalm-type EndroidQrCodeConfig = array{
  *     route_prefix?: scalar|Param|null, // Default: "/qr-code"
  *     route_enabled?: bool|Param, // Default: true
@@ -1832,7 +1771,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_extra?: TwigExtraConfig,
  *     security?: SecurityConfig,
  *     monolog?: MonologConfig,
- *     hwi_oauth?: HwiOauthConfig,
  *     endroid_qr_code?: EndroidQrCodeConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
@@ -1864,7 +1802,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
  *         maker?: MakerConfig,
- *         hwi_oauth?: HwiOauthConfig,
  *         endroid_qr_code?: EndroidQrCodeConfig,
  *     },
  *     "when@prod"?: array{
@@ -1894,7 +1831,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
- *         hwi_oauth?: HwiOauthConfig,
  *         endroid_qr_code?: EndroidQrCodeConfig,
  *     },
  *     "when@test"?: array{
@@ -1925,7 +1861,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
- *         hwi_oauth?: HwiOauthConfig,
  *         endroid_qr_code?: EndroidQrCodeConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias

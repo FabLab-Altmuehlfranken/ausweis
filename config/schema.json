@@ -4705,171 +4705,6 @@
                     "scoped_clients": []
                 }
             },
-            "hwi_oauth": {
-                "$ref": "#/$defs/types/object_null_or_true",
-                "properties": {
-                    "firewall_names": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/types/array_null_or_true",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            },
-                            {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            }
-                        ],
-                        "deprecated": true,
-                        "description": "Deprecated since hwi/oauth-bundle 2.0: option \"hwi_oauth.firewall_names.firewall_names\" is deprecated. Firewall names are collected automatically."
-                    },
-                    "target_path_parameter": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": null
-                    },
-                    "target_path_domains_whitelist": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/types/array_null_or_true",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            },
-                            {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            }
-                        ]
-                    },
-                    "use_referer": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "failed_use_referer": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "failed_auth_path": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": "hwi_oauth_connect"
-                    },
-                    "grant_rule": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": "IS_AUTHENTICATED_REMEMBERED"
-                    },
-                    "connect": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "properties": {
-                            "confirmation": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": true
-                            },
-                            "account_connector": {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            "registration_form_handler": {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            "registration_form": {
-                                "$ref": "#/$defs/types/scalar"
-                            }
-                        },
-                        "additionalProperties": false
-                    },
-                    "resource_owners": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "$ref": "#/$defs/types/object_null_or_true",
-                            "properties": {
-                                "base_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "access_token_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "authorization_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "request_token_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "revoke_token_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "infos_url": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "client_id": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "client_secret": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "realm": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "scope": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "user_response_class": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "service": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "class": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "type": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "use_authorization_to_get_token": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "paths": {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "additionalProperties": {
-                                        "$ref": "#/$defs/types/variable"
-                                    }
-                                },
-                                "options": {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "additionalProperties": {
-                                        "$ref": "#/$defs/types/scalar"
-                                    }
-                                }
-                            },
-                            "additionalProperties": true
-                        }
-                    }
-                },
-                "patternProperties": {
-                    "^firewall_name$": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            {
-                                "$ref": "#/$defs/types/array_null_or_true",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "deprecated": true,
-                                "description": "Deprecated since hwi/oauth-bundle 2.0: option \"hwi_oauth.firewall_names.firewall_names\" is deprecated. Firewall names are collected automatically."
-                            }
-                        ]
-                    },
-                    "^resource_owner$": {
-                        "$ref": "#/$defs/types/variable"
-                    }
-                },
-                "additionalProperties": false
-            },
             "mailer": {
                 "anyOf": [
                     {
@@ -7348,103 +7183,6 @@
                                             "$ref": "#/$defs/types/string_null",
                                             "default": null,
                                             "description": "The service ID of a custom storage implementation, this precedes any configured \"cache_pool\""
-                                        }
-                                    },
-                                    "additionalProperties": false
-                                },
-                                "oauth": {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "properties": {
-                                        "provider": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        },
-                                        "remember_me": {
-                                            "$ref": "#/$defs/types/boolean",
-                                            "default": true,
-                                            "deprecated": true,
-                                            "description": "Deprecated since symfony/security-bundle 8.2: Setting the \"security.firewalls..oauth.remember_me.remember_me\" configuration option has no effect and is deprecated. It will be removed in Symfony 9.0."
-                                        },
-                                        "success_handler": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        },
-                                        "failure_handler": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        },
-                                        "check_path": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": "/login_check"
-                                        },
-                                        "use_forward": {
-                                            "$ref": "#/$defs/types/boolean",
-                                            "default": false
-                                        },
-                                        "login_path": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        },
-                                        "always_use_default_target_path": {
-                                            "$ref": "#/$defs/types/boolean",
-                                            "default": false
-                                        },
-                                        "default_target_path": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": "/"
-                                        },
-                                        "target_path_parameter": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": "_target_path"
-                                        },
-                                        "use_referer": {
-                                            "$ref": "#/$defs/types/boolean",
-                                            "default": false
-                                        },
-                                        "failure_path": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": null
-                                        },
-                                        "failure_forward": {
-                                            "$ref": "#/$defs/types/boolean",
-                                            "default": false
-                                        },
-                                        "failure_path_parameter": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": "_failure_path"
-                                        },
-                                        "oauth_user_provider": {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "properties": {
-                                                "orm": {
-                                                    "$ref": "#/$defs/types/object_null_or_true",
-                                                    "properties": {
-                                                        "class": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        },
-                                                        "manager_name": {
-                                                            "$ref": "#/$defs/types/scalar",
-                                                            "default": null
-                                                        },
-                                                        "properties": {
-                                                            "$ref": "#/$defs/types/object_null_or_true",
-                                                            "additionalProperties": {
-                                                                "$ref": "#/$defs/types/scalar"
-                                                            }
-                                                        }
-                                                    },
-                                                    "additionalProperties": false
-                                                },
-                                                "service": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                },
-                                                "oauth": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            },
-                                            "additionalProperties": false
-                                        },
-                                        "resource_owners": {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            }
                                         }
                                     },
                                     "additionalProperties": false
@@ -12017,9 +11755,6 @@
         "http_client": {
             "$ref": "#/$defs/nodes/http_client"
         },
-        "hwi_oauth": {
-            "$ref": "#/$defs/nodes/hwi_oauth"
-        },
         "mailer": {
             "$ref": "#/$defs/nodes/mailer"
         },
@@ -12097,9 +11832,6 @@
                 },
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
-                },
-                "hwi_oauth": {
-                    "$ref": "#/$defs/nodes/hwi_oauth"
                 },
                 "imports": true,
                 "mailer": {
@@ -12188,9 +11920,6 @@
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
                 },
-                "hwi_oauth": {
-                    "$ref": "#/$defs/nodes/hwi_oauth"
-                },
                 "imports": true,
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
@@ -12276,9 +12005,6 @@
                 },
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
-                },
-                "hwi_oauth": {
-                    "$ref": "#/$defs/nodes/hwi_oauth"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
