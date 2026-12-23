@@ -33,7 +33,7 @@
                 </a>
 
                 {% if is_granted('IS_AUTHENTICATED') %}
-                    <a href="{{ logout_path() }}" class="logout">Ausloggen</a>
+                    {{ logout_button('Ausloggen', formAttr: { class: 'logout' }) }}
                 {% endif %}
                 <button {{ stimulus_controller('dark-mode')}} {{ stimulus_action('dark-mode', 'toggle')}} class="dark-mode-toggle">
                     🌓

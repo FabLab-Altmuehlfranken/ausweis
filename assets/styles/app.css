@@ -171,8 +171,13 @@ header {
         }
     }
 
-    a.logout {
+    form.logout {
         float: right;
+
+        button {
+            display: block;
+            margin: 0;
+        }
     }
 
     button.dark-mode-toggle {
