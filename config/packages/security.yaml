@@ -26,6 +26,7 @@ security:
                 user_identifier_claim: preferred_username
                 authorization_params:
                     kc_idp_hint: 'FabLab Account'
+                refresh_access_token: true
             logout:
                 path: /logout
                 target: /login
