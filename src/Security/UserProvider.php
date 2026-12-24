@@ -69,7 +69,7 @@ final readonly class UserProvider implements AttributesBasedUserProviderInterfac
     #[Override]
     public function supportsClass(string $class): bool
     {
-        return User::class === $class || is_subclass_of($class, User::class);
+        return User::class === $class;
     }
 
     /**
