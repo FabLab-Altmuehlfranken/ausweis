@@ -5,73 +5,43 @@ on:
   workflow_dispatch:
 
 env:
-  PHP_VERSION: 8.5
+  PHP_VERSION: 8.6
   SYMFONY_DEPRECATIONS_HELPER: max[total]=0
   DATABASE_URL: postgresql://app:!ChangeMe!@localhost:5432/app?serverVersion=15&charset=utf8
 
 jobs:
-  composer-validate:
+  checks:
+    name: ${{ matrix.script }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - composer-validate
+          - lint-yaml
+          - lint-container
+          - lint-twig
+          - php-cs-fixer
+          - phpstan
+          - rector
+          - security-check
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ env.PHP_VERSION }}
       - uses: ramsey/composer-install@v4
-      -   run: composer composer-validate
+      - run: composer ${{ matrix.script }}
 
-  lint-yaml:
+  doctrine:
+    name: ${{ matrix.script }}
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer lint-yaml
-
-  lint-container:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer lint-container
-
-  lint-twig:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer lint-twig
-
-  php-cs-fixer:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer php-cs-fixer
-
-  phpstan:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer phpstan
-
-  doctrine-migrations:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - doctrine-migrations
+          - doctrine-schema-validate
     services:
       database:
         image: postgres:15-alpine
@@ -87,46 +57,7 @@ jobs:
         with:
           php-version: ${{ env.PHP_VERSION }}
       - uses: ramsey/composer-install@v4
-      - run: composer doctrine-migrations
-
-  doctrine-schema-validate:
-    runs-on: ubuntu-latest
-    services:
-      database:
-        image: postgres:15-alpine
-        env:
-          POSTGRES_DB: app
-          POSTGRES_PASSWORD: '!ChangeMe!'
-          POSTGRES_USER: app
-        ports:
-          - 5432:5432
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer doctrine-schema-validate
-
-  rector:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer rector
-
-  security-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-      - uses: ramsey/composer-install@v4
-      - run: composer security-check
+      - run: composer ${{ matrix.script }}
 
   docker:
     runs-on: ubuntu-latest

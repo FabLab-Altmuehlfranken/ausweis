@@ -6,7 +6,6 @@ namespace App\Controller;
 
 use App\Entity\Area;
 use App\Entity\AreaBan;
-use App\Entity\PrivilegeAssignment;
 use App\Entity\User;
 use App\Form\AreaBansCreateDTO;
 use App\Form\AreaBansCreateType;
@@ -54,9 +53,7 @@ final class AreaBanController extends AbstractController
                 function (EntityManagerInterface $entityManager) use ($dto, $user, $instructor): void {
                     foreach ($dto->areas as $area) {
                         $user->getPrivilegeAssignmentsInArea($area)
-                            ->map(
-                                fn (PrivilegeAssignment $privilegeAssignment) => $entityManager->remove($privilegeAssignment),
-                            );
+                            ->map($entityManager->remove(...));
                         new AreaBan()
                             ->setUser($user)
                             ->setArea($area)
