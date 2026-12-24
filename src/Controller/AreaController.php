@@ -30,7 +30,7 @@ final class AreaController extends AbstractController
         $bansByAreaId = [];
         foreach ($areaBans as $areaBan) {
             $bansByAreaId[$areaBan->area->id] ??= 0;
-            $bansByAreaId[$areaBan->area->id]++;
+            ++$bansByAreaId[$areaBan->area->id];
         }
 
         return $this->render('area/index.html.twig', [
