@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\Area;
 use App\Entity\User;
 use App\Form\AreaType;
+use App\Repository\AreaBanRepository;
 use App\Repository\AreaRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,10 +22,20 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AreaController extends AbstractController
 {
     #[Route(name: 'app_area_index', methods: ['GET'])]
-    public function index(AreaRepository $areaRepository): Response
-    {
+    public function index(
+        AreaRepository $areaRepository,
+        AreaBanRepository $areaBanRepository,
+    ): Response {
+        $areaBans = $areaBanRepository->findAll();
+        $bansByAreaId = [];
+        foreach ($areaBans as $areaBan) {
+            $bansByAreaId[$areaBan->area->id] ??= 0;
+            $bansByAreaId[$areaBan->area->id]++;
+        }
+
         return $this->render('area/index.html.twig', [
             'areas' => $areaRepository->findBy([], orderBy: ['name' => 'ASC']),
+            'bansByAreaId' => $bansByAreaId,
         ]);
     }
 
@@ -50,10 +61,13 @@ final class AreaController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_area_show', methods: ['GET'])]
-    public function show(Area $area): Response
-    {
+    public function show(
+        Area $area,
+        AreaBanRepository $areaBanRepository,
+    ): Response {
         return $this->render('area/show.html.twig', [
             'area' => $area,
+            'bans' => $areaBanRepository->count(['area' => $area->id]),
         ]);
     }
 
