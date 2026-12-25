@@ -148,7 +148,7 @@ table {
     }
 }
 
-table.nowrap {
+.nowrap {
     white-space: nowrap;
 }
 
