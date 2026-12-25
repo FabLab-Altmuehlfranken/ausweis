@@ -48,7 +48,7 @@
         "symfony/yaml": "8.2.*",
         "twig/extra-bundle": "^3.32",
         "twig/twig": "^3.32.1",
-        "web-token/jwt-library": "^4.4",
+        "web-token/jwt-library": "^5.0",
         "webmozart/assert": "^2.6.0"
     },
     "config": {
