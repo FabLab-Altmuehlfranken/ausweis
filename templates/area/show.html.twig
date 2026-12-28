@@ -11,6 +11,10 @@
                 <th>Name</th>
                 <td>{{ area.name }}</td>
             </tr>
+            <tr>
+                <th>🚷 Verbote</th>
+                <td>{{ bans }}</td>
+            </tr>
         </tbody>
     </table>
 
@@ -26,6 +30,7 @@
                 <tr>
                     <th>Name</th>
                     <th>Beschreibung</th>
+                    <th class="nowrap">👥 Zugewiesen</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,6 +42,7 @@
                             </a>
                         </td>
                         <td>{{ privilege.description }}</td>
+                        <td class="center">{{ privilege.privilegeAssignments|length }}</td>
                     </tr>
                 {% endfor %}
             </tbody>

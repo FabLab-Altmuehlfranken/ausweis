@@ -23,6 +23,10 @@
                 <th>Beschreibung</th>
                 <td>{{ privilege.description }}</td>
             </tr>
+            <tr>
+                <th>👥 Zugewiesen</th>
+                <td>{{ privilege.privilegeAssignments|length }}</td>
+            </tr>
         </tbody>
     </table>
 
